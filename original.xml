@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="ProductDetailView">
+    <Title>Product Detail</Title>
+    <!-- Image Gallery -->
+    <ImageView id="imageView1" source="{/product/imagePath}" width="300px" height="200px"/>
+
+    <!-- Specifications Table -->
+    <Table id="specificationsTable">
+      <Columns>
+        <Column id="specNameColumn">
+          <Label text="Specification"/>
+        </Column>
+        <Column id="specValueColumn">
+          <Label text="Value"/>
+        </Column>
+      </Columns>
+      <Rows>
+        <Row id="specRow1">
+          <cells>
+            <cell>
+              <TextView text="Processor"/>
+            </cell>
+            <cell>
+              <TextView text="{/product/processor}"/>
+            </cell>
+          </cells>
+        </Row>
+        <Row id="specRow2">
+          <cells>
+            <cell>
+              <TextView text="Memory"/>
+            </cell>
+            <cell>
+              <TextView text="{/product/memory}"/>
+            </cell>
+          </cells>
+        </Row>
+        <!-- Add more rows as needed -->
+      </Rows>
+    </Table>
+
+    <!-- Pricing Information -->
+    <FormContainer id="pricingForm">
+      <FormElement id="priceElement">
+        <Label text="Price"/>
+        <TextView text="{/product/price}"/>
+      </FormElement>
+      <FormElement id="currencyElement">
+        <Label text="Currency"/>
+        <TextView text="{/product/currency}"/>
+      </FormElement>
+    </FormContainer>
+
+    <!-- Inventory Status -->
+    <FormContainer id="inventoryForm">
+      <FormElement id="inventoryElement">
+        <Label text="Inventory Status"/>
+        <TextView text="{/product/inventoryStatus}"/>
+      </FormElement>
+    </FormContainer>
+
+
+    <!-- Customer Reviews -->
+    <TextView id="reviewsTextView" text="Customer Reviews: {/product/reviews}"/>
+
+    <!-- Related Products -->
+    <Table id="relatedProductsTable">
+      <Columns>
+        <Column id="productNameColumn">
+          <Label text="Product Name"/>
+        </Column>
+      </Columns>
+      <Rows>
+        <!-- Dynamically populated from {/product/relatedProducts} -->
+      </Rows>
+    </Table>
+
+
+  </View>
+  <Controller name="ProductDetailViewController">
+    <method name="onInit">
+      <![CDATA[
+        // Initialize data binding context here.  Fetch product data.
+        // Example using a dummy data structure for demonstration
+        wdContext.nodeProduct.bind( {
+          imagePath: "/path/to/image.jpg",
+          processor: "Intel Core i7",
+          memory: "16GB",
+          price: "1200",
+          currency: "USD",
+          inventoryStatus: "In Stock",
+          reviews: "4.5 stars",
+          relatedProducts: ["Product A", "Product B"]
+        });
+      ]]>
+    </method>
+  </Controller>
+</WebDynpro>
